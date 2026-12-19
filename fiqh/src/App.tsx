@@ -8,6 +8,7 @@ import { BookDetailPage } from './pages/BookDetailPage'
 import { VolumeReaderPage } from './pages/VolumeReaderPage'
 import { SearchPage } from './pages/SearchPage'
 import { FavoritesPage } from './pages/FavoritesPage'
+import { InboxPage } from './pages/InboxPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { QuizPage } from './pages/QuizPage'
 import { AchievementsPage } from './pages/AchievementsPage'
@@ -31,6 +32,7 @@ function AppRoutes() {
         <Route path="/books/:bookId/volume/:volumeId" element={<VolumeReaderPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/favorites" element={<FavoritesPage />} />
+        <Route path="/inbox" element={<InboxPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/quiz/:lessonId" element={<QuizPage />} />
         <Route path="/achievements" element={<AchievementsPage />} />

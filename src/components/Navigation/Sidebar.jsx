@@ -8,6 +8,7 @@ import { cn } from '../../utils/cn';
 
 const UTILITY_LINKS = [
   { to: '/books', key: 'books', icon: 'books' },
+  { to: '/inbox', key: 'inbox', icon: 'inbox' },
   { to: '/statistics', key: 'stats', icon: 'chart' },
   { to: '/achievements', key: 'achievements', icon: 'trophy' },
   { to: '/settings', key: 'settings', icon: 'settings' },

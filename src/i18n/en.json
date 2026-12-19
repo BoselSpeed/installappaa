@@ -234,5 +234,14 @@
   "bookmark_add_current": "Bookmark page {{page}}",
   "bookmark_remove_current": "Remove bookmark on page {{page}}",
   "stage_caption": "A library of Tawhid and Aqeedah books — works offline.",
-  "open_full_app": "Open app full screen"
+  "open_full_app": "Open app full screen",
+  "home": "Home",
+  "tab_bar": "Bottom navigation",
+  "inbox": "Inbox",
+  "inbox_hint": "What you last read and what you saved, in one place.",
+  "inbox_empty": "Inbox is empty",
+  "inbox_empty_hint": "Read a lesson or save a book to see it here.",
+  "continue_reading": "Continue reading",
+  "saved_lesson": "Saved lesson",
+  "saved_book": "Saved book"
 }

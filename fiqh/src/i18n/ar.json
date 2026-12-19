@@ -238,5 +238,14 @@
   "bookmark_add_current": "إضافة إشارة مرجعية للصفحة {{page}}",
   "bookmark_remove_current": "إزالة إشارة الصفحة {{page}}",
   "stage_caption": "مكتبة كتب التوحيد والعقيدة — تعمل بدون إنترنت.",
-  "open_full_app": "فتح التطبيق بملء الشاشة"
+  "open_full_app": "فتح التطبيق بملء الشاشة",
+  "home": "الرئيسية",
+  "tab_bar": "التنقل السفلي",
+  "inbox": "الوارد",
+  "inbox_hint": "آخر ما قرأته وما حفظته، في مكان واحد.",
+  "inbox_empty": "الوارد فارغ",
+  "inbox_empty_hint": "ابدأ بقراءة درس أو حفظ كتاب ليظهر هنا.",
+  "continue_reading": "متابعة القراءة",
+  "saved_lesson": "درس محفوظ",
+  "saved_book": "كتاب محفوظ"
 }

@@ -19,10 +19,10 @@ const ScrollManager = () => {
     if (navigationType === 'POP' && previousKey && positions.has(locationKey)) {
       // Restore the previous scroll exactly.
       const { x, y } = positions.get(locationKey);
-      window.scrollTo(x, y);
+      window.scrollTo({ left: x, top: y, behavior: 'instant' });
     } else {
       // A fresh page starts at the top.
-      window.scrollTo(0, 0);
+      window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
     }
 
     ref.current.locationKey = locationKey;

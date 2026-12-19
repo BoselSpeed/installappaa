@@ -15,7 +15,7 @@ export const MainLayout = () => {
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-on-accent"
       >
         {isRTL ? 'تخطي إلى المحتوى' : 'Skip to content'}
       </a>
@@ -30,7 +30,10 @@ export const MainLayout = () => {
       <BottomNav />
       {/* The fixed tab bar floats over the page; on mobile reserve its height
           so the footer is never hidden behind it. */}
-      <div className="h-14 lg:hidden" aria-hidden="true" />
+      <div
+        className="h-[calc(3.5rem+env(safe-area-inset-bottom))] md:hidden"
+        aria-hidden="true"
+      />
     </div>
   )
 }
