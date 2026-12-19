@@ -17,7 +17,7 @@ const NavBar = () => {
             aria-label={t('app_name')}
           >
             <Logo className="h-7 w-7 transition-colors duration-200 group-hover:text-ink-soft" />
-            <span className="text-base font-bold whitespace-nowrap sm:text-lg">{t('app_name')}</span>
+            <span className="hidden text-base font-bold whitespace-nowrap xs:inline sm:text-lg">{t('app_name')}</span>
           </Link>
 
           <div className="flex items-center gap-1">

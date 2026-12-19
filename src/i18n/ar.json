@@ -69,6 +69,7 @@
   "current_streak": "السلسلة الحالية",
   "last_opened": "آخر درس مفتوح",
   "saved_lessons": "الدروس المحفوظة",
+  "recent_activity": "النشاط الأخير",
   "no_recent_activity": "لا يوجد نشاط حديث",
   "section_description": "وصف القسم",
   "lesson_level": "مستوى الدرس",
@@ -220,7 +221,7 @@
   "highlights_empty": "لا توجد تحديدات بعد. حدد النص واضغط على أيقونة التحديد.",
   "highlights_hint": "حدد النص في الكتاب، ثم اضغط على أيقونة التحديد لحفظه.",
   "search": "البحث",
-  "search_placeholder": "ابحث في هذا الكتاب...",
+  "book_search_placeholder": "ابحث في هذا الكتاب...",
   "search_indexing": "جارٍ بناء فهرس البحث...",
   "search_hint_empty": "اكتب للبحث",
   "search_no_results": "لم يتم العثور على نتائج",
@@ -235,5 +236,7 @@
   "bookmark_added": "تمت إضافة الإشارة المرجعية",
   "bookmark_removed": "تمت إزالة الإشارة المرجعية",
   "bookmark_add_current": "إضافة إشارة مرجعية للصفحة {{page}}",
-  "bookmark_remove_current": "إزالة إشارة الصفحة {{page}}"
+  "bookmark_remove_current": "إزالة إشارة الصفحة {{page}}",
+  "stage_caption": "مكتبة كتب التوحيد والعقيدة — تعمل بدون إنترنت.",
+  "open_full_app": "فتح التطبيق بملء الشاشة"
 }

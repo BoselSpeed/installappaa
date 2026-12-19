@@ -75,8 +75,6 @@ if (!reportPath && !applyPath) {
 // Text handling — the OCR is noisy, so normalise before judging anything.
 // ---------------------------------------------------------------------------
 
-const ARABIC = /[\u0600-\u06FF]/;
-
 const arabicLetters = (s) => (s.match(/[\u0600-\u06FF]/g) || []).length;
 const arabicRatio = (s) => arabicLetters(s) / Math.max(1, s.length);
 
@@ -87,7 +85,7 @@ function normalise(line) {
     .replace(/[\u0622\u0623\u0625\u0671]/g, 'ا')
     .replace(/\u0649/g, 'ي')
     .replace(/[«»"'`“”\u00AB\u00BB]/g, '')
-    .replace(/[\(\)\[\]]/g, ' ')
+    .replace(/[()[\]]/g, ' ')
     .replace(/[.,،؛:.!؟؛]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -290,7 +288,6 @@ async function main() {
     for (const book of books) {
       const r = byId.get(book.id);
       if (!r) continue;
-      const nextTitle = r.title.replace(/'/g, "\\'");
       const nextAuthor = (r.author || '').replace(/'/g, "\\'");
       const marker = `  id: '${book.id.replace(/'/g, "\\'")}',`;
       const start = updated.indexOf(marker);

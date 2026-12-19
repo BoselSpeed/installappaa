@@ -1758,9 +1758,9 @@ const PDFReader = ({ pdfUrl, fileName, storageKey, initialPage, onPageChange, on
                 type="search"
                 value={searchQuery}
                 onChange={handleSearchQueryChange}
-                placeholder={t('search_placeholder')}
+                placeholder={t('book_search_placeholder')}
                 className="w-full rounded-xl border border-line bg-surface-quiet px-3 py-2 text-sm text-ink transition-card duration-300 focus:border-ink"
-                aria-label={t('search_placeholder')}
+                aria-label={t('book_search_placeholder')}
                 autoFocus
               />
             </div>

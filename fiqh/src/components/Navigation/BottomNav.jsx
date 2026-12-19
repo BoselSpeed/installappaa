@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useAppSettings } from '../../hooks/useAppSettings';
 import { Icon } from '../UI/Icon';
 import { cn } from '../../utils/cn';
@@ -13,7 +13,6 @@ const NAV_ITEMS = [
 
 const BottomNav = () => {
   const { t } = useAppSettings();
-  const { pathname } = useLocation();
 
   return (
     <nav

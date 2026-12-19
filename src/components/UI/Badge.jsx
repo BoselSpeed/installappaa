@@ -1,10 +1,10 @@
 import { cn } from '../../utils/cn';
 
 const VARIANTS = {
-  solid: 'bg-ink text-white border border-ink',
+  solid: 'bg-ink text-on-accent border border-ink',
   outline: 'bg-paper text-ink border border-ink',
   muted: 'bg-surface text-ink-muted border border-line',
-  filled: 'bg-ink-soft text-white border border-ink-soft',
+  filled: 'bg-ink-soft text-on-accent border border-ink-soft',
 };
 
 const SIZES = {

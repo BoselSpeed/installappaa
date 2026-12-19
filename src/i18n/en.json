@@ -69,6 +69,7 @@
   "current_streak": "Current Streak",
   "last_opened": "Last Opened",
   "saved_lessons": "Saved Lessons",
+  "recent_activity": "Recent activity",
   "no_recent_activity": "No Recent Activity",
   "section_description": "Section Description",
   "lesson_level": "Lesson Level",
@@ -216,7 +217,7 @@
   "highlights_empty": "No highlights yet. Select text and tap the highlighter icon.",
   "highlights_hint": "Select text in the book, then tap the highlighter to save it.",
   "search": "Search",
-  "search_placeholder": "Search in this book...",
+  "book_search_placeholder": "Search in this book...",
   "search_indexing": "Building search index...",
   "search_hint_empty": "Type to search",
   "search_no_results": "No results found",
@@ -231,5 +232,7 @@
   "bookmark_added": "Bookmark added",
   "bookmark_removed": "Bookmark removed",
   "bookmark_add_current": "Bookmark page {{page}}",
-  "bookmark_remove_current": "Remove bookmark on page {{page}}"
+  "bookmark_remove_current": "Remove bookmark on page {{page}}",
+  "stage_caption": "A library of Tawhid and Aqeedah books — works offline.",
+  "open_full_app": "Open app full screen"
 }

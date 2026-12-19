@@ -24,7 +24,7 @@ const StatusMark = ({ tone, icon, label }) => (
     <span
       className={cn(
         'flex h-6 w-6 shrink-0 items-center justify-center rounded-full',
-        tone === 'solid' ? 'bg-ink text-white' : 'border border-ink-ghost text-ink-muted'
+        tone === 'solid' ? 'bg-ink text-on-accent' : 'border border-ink-ghost text-ink-muted'
       )}
     >
       <Icon name={icon} size="xs" strokeWidth={tone === 'solid' ? 2.5 : 1.5} />

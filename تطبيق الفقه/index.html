@@ -34,14 +34,15 @@
           if (!raw) return;
           if (JSON.parse(raw).theme === 'dark') {
             document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
           }
         } catch (e) {
           // A blocked or malformed store just means the default theme.
         }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-89159da7.js"></script>
-    <link rel="stylesheet" href="/assets/index-d728d3a4.css">
+    <script type="module" crossorigin src="/assets/index-95f667d8.js"></script>
+    <link rel="stylesheet" href="/assets/index-9c8bb728.css">
   <link rel="manifest" href="/manifest.webmanifest"></head>
   <body>
     <div id="root"></div>

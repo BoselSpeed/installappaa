@@ -141,7 +141,7 @@ const FavoritesPage = () => {
 
                     <button
                       onClick={(e) => handleRemoveBook(e, book.id)}
-                      className="absolute end-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-ink-muted transition-card duration-300 hover:border-ink hover:bg-ink hover:text-white"
+                      className="absolute end-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-ink-muted transition-card duration-300 hover:border-ink hover:bg-ink hover:text-on-accent"
                       aria-label={t('remove_favorite')}
                       title={t('remove_favorite')}
                     >
@@ -178,7 +178,7 @@ const FavoritesPage = () => {
 
                     <button
                       onClick={(e) => handleRemove(e, lesson.id)}
-                      className="absolute end-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-ink-muted transition-card duration-300 hover:border-ink hover:bg-ink hover:text-white"
+                      className="absolute end-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-ink-muted transition-card duration-300 hover:border-ink hover:bg-ink hover:text-on-accent"
                       aria-label={t('remove_favorite')}
                       title={t('remove_favorite')}
                     >

@@ -26,6 +26,18 @@ const ScrollManager = () => {
     }
 
     ref.current.locationKey = locationKey;
+
+    // When the app runs inside the desktop phone stage, keep the address bar
+    // in step with the route the reader reached inside the frame.
+    if (window.parent !== window) {
+      window.parent.postMessage(
+        {
+          type: 'fiqh:route',
+          path: window.location.pathname + window.location.search + window.location.hash,
+        },
+        window.location.origin
+      );
+    }
   }, [locationKey, navigationType]);
 
   useEffect(() => {

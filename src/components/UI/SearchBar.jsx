@@ -147,7 +147,7 @@ const SearchBar = ({ placeholder, onSearch }) => {
             className={cn(
               iconButton,
               isListening
-                ? 'bg-ink text-white'
+                ? 'bg-ink text-on-accent'
                 : 'text-ink-muted hover:bg-surface hover:text-ink'
             )}
             aria-label={t('voice_search')}
@@ -157,7 +157,7 @@ const SearchBar = ({ placeholder, onSearch }) => {
           </button>
           <button
             type="submit"
-            className={cn(iconButton, 'bg-ink text-white hover:bg-ink-soft')}
+            className={cn(iconButton, 'bg-ink text-on-accent hover:bg-ink-soft')}
             aria-label={t('search_placeholder')}
             title={t('search_placeholder')}
           >
@@ -168,7 +168,7 @@ const SearchBar = ({ placeholder, onSearch }) => {
 
       {isListening && (
         <div className="absolute inset-x-0 top-full z-50 mt-2 rounded-xl border border-ink bg-ink px-4 py-3 text-center">
-          <p className="flex items-center justify-center gap-2 text-sm font-medium text-white">
+          <p className="flex items-center justify-center gap-2 text-sm font-medium text-on-accent">
             <Icon name="mic" size="sm" />
             {t('voice_search_listening')}
           </p>

@@ -184,7 +184,6 @@ const downloadParallel = async (url, fileSize, onProgress, concurrency = 4) => {
   }
 
   const results = [];
-  let completed = 0;
   let totalReceived = 0;
   let lastReported = -1;
 
@@ -194,7 +193,6 @@ const downloadParallel = async (url, fileSize, onProgress, concurrency = 4) => {
     const promises = batch.map(seg => 
       downloadSegment(url, seg.start, seg.end).then(result => {
         results[segments.indexOf(seg)] = result;
-        completed++;
         totalReceived += result.size;
         
         if (onProgress && fileSize > 0) {
@@ -247,9 +245,12 @@ const downloadSingle = async (url, fileSize, onProgress) => {
   let received = 0;
   let lastReported = -1;
 
-  while (true) {
-    const { done, value } = await reader.read();
+  let done = false;
+  while (!done) {
+    const result = await reader.read();
+    done = result.done;
     if (done) break;
+    const { value } = result;
     chunks.push(value);
     received += value.length;
     
@@ -278,7 +279,9 @@ const getFileSize = async (url) => {
       const len = response.headers.get('Content-Length');
       return len ? parseInt(len, 10) : 0;
     }
-  } catch {}
+  } catch {
+    // A failed HEAD just means the size is unknown.
+  }
   return 0;
 };
 

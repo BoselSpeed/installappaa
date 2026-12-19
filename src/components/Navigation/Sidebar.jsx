@@ -87,7 +87,7 @@ const Sidebar = () => {
                 className={cn(
                   'flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-card duration-300',
                   isActive(item.to)
-                    ? 'bg-ink text-white'
+                    ? 'bg-ink text-on-accent'
                     : 'text-ink-soft hover:bg-surface hover:text-ink'
                 )}
               >

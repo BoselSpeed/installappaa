@@ -33,6 +33,7 @@ module.exports = {
         'ink-muted': 'var(--color-ink-muted)',
         'ink-faint': 'var(--color-ink-faint)',
         'ink-ghost': 'var(--color-ink-ghost)',
+        'on-accent': 'var(--color-on-accent)',
       },
       fontSize: {
         xs: ['0.75rem', { lineHeight: '1.6' }],

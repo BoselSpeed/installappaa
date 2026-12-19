@@ -25,7 +25,7 @@ const LanguageToggle = () => {
             className={cn(
               'inline-flex min-h-[44px] items-center rounded-[0.625rem] px-3 text-sm font-medium transition-card duration-300',
               active
-                ? 'bg-ink text-white'
+                ? 'bg-ink text-on-accent'
                 : 'text-ink-muted hover:bg-surface hover:text-ink'
             )}
             aria-pressed={active}

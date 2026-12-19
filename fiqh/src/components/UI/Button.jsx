@@ -9,7 +9,7 @@ import { cn } from '../../utils/cn';
 // All sizes keep a 44px minimum touch target.
 const VARIANTS = {
   primary:
-    'bg-ink text-white border border-ink hover:bg-ink-soft hover:border-ink-soft active:bg-ink',
+    'bg-ink text-on-accent border border-ink hover:bg-ink-soft hover:border-ink-soft active:bg-ink',
   secondary:
     'bg-paper text-ink border border-ink hover:bg-surface active:bg-line',
   subtle:

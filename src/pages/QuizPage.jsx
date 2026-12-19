@@ -262,7 +262,7 @@ const QuizPage = () => {
                   className={cn(
                     'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold',
                     isSelected
-                      ? 'border-ink bg-ink text-white'
+                      ? 'border-ink bg-ink text-on-accent'
                       : 'border-line text-ink-muted'
                   )}
                 >

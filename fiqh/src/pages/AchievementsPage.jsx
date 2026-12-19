@@ -73,7 +73,7 @@ const AchievementsPage = () => {
                   className={cn(
                     'mb-4 flex h-11 w-11 items-center justify-center rounded-xl border',
                     isEarned
-                      ? 'border-ink bg-ink text-white'
+                      ? 'border-ink bg-ink text-on-accent'
                       : 'border-line bg-paper text-ink-faint'
                   )}
                 >

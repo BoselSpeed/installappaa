@@ -14,6 +14,7 @@ const AppSettingsContext = createContext(null);
 const applyTheme = (theme) => {
   if (typeof document === 'undefined') return;
   document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
 };
 
 export const AppSettingsProvider = ({ children }) => {

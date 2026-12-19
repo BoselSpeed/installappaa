@@ -34,6 +34,7 @@
           if (!raw) return;
           if (JSON.parse(raw).theme === 'dark') {
             document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
           }
         } catch (e) {
           // A blocked or malformed store just means the default theme.
