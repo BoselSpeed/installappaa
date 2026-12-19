@@ -8,6 +8,7 @@ import { Button } from '../components/UI/Button';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
 import { cn } from '../utils/cn';
+import { useLoader } from '../hooks/useLoader';
 import pkg from '../../package.json';
 
 const LANGUAGES = [
@@ -28,6 +29,7 @@ const THEMES = [
 
 const SettingsPage = () => {
   const { settings, updateLanguage, updateFontSize, updateTheme, loading } = useAppSettings();
+  const { showLoader } = useLoader({ loading });
   const { t } = useTranslation();
   const [status, setStatus] = useState('');
 
@@ -56,7 +58,7 @@ const SettingsPage = () => {
     }
   };
 
-  if (loading) {
+  if (showLoader) {
     return <LoadingState label={t('loading')} />;
   }
 

@@ -10,6 +10,7 @@ import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
 import { cn } from '../utils/cn';
+import { useLoader } from '../hooks/useLoader';
 
 const ACHIEVEMENT_ICONS = {
   first_lesson: 'target',
@@ -27,6 +28,7 @@ const ACHIEVEMENT_ICONS = {
 
 const AchievementsPage = () => {
   const { progress, loading } = useUserProgress();
+  const { showLoader } = useLoader({ loading });
   const { t, i18n } = useTranslation();
   const [earnedCount, setEarnedCount] = useState(0);
 
@@ -36,7 +38,7 @@ const AchievementsPage = () => {
     }
   }, [progress?.achievements]);
 
-  if (loading) {
+  if (showLoader) {
     return <LoadingState label={t('loading')} />;
   }
 

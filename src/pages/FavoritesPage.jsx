@@ -13,9 +13,12 @@ import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState, Spinner } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
 import { BookCover } from '../components/Content/BookCover';
+import { useLoader } from '../hooks/useLoader';
 
 const FavoritesPage = () => {
   const { progress, loading, removeBookmark, removeBookmarkedBook } = useUserProgress();
+  const { showLoader } = useLoader({ loading });
+  const { showLoader: showItemsLoader } = useLoader({ loading: itemsLoading });
   const [favoriteLessons, setFavoriteLessons] = useState([]);
   const [favoriteBooks, setFavoriteBooks] = useState([]);
   const [itemsLoading, setItemsLoading] = useState(false);
@@ -84,7 +87,7 @@ const FavoritesPage = () => {
 
   const totalCount = bookmarkedIds.length + bookmarkedBookIds.length;
 
-  if (loading) {
+  if (showLoader) {
     return <LoadingState label={t('loading')} />;
   }
 
@@ -104,7 +107,7 @@ const FavoritesPage = () => {
             </Button>
           }
         />
-      ) : itemsLoading ? (
+      ) : showItemsLoader ? (
         <div className="flex items-center justify-center py-16">
           <Spinner size="lg" label={t('loading')} />
         </div>
@@ -126,7 +129,7 @@ const FavoritesPage = () => {
                       <div className="flex aspect-[3/4] items-center justify-center overflow-hidden border-b border-line bg-surface-quiet">
                         <BookCover
                           book={book}
-                          imageClassName="transition-transform duration-300 group-hover:scale-[1.02]"
+                          imageClassName="transition-transform duration-spring ease-spring group-hover:scale-[1.02]"
                         />
                       </div>
                       <div className="flex flex-col gap-2 p-5">

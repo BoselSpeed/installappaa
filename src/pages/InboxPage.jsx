@@ -9,11 +9,13 @@ import { PageHeader } from '../components/UI/PageHeader';
 import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
+import { useLoader } from '../hooks/useLoader';
 
 const InboxPage = () => {
   const { t } = useTranslation();
   const { pick } = useLocalized();
   const { progress, loading } = useUserProgress();
+  const { showLoader } = useLoader({ loading });
   const [lessons, setLessons] = useState([]);
   const [books, setBooks] = useState([]);
   const [itemsLoading, setItemsLoading] = useState(false);
@@ -40,7 +42,7 @@ const InboxPage = () => {
     };
   }, []);
 
-  if (loading || itemsLoading) {
+  if (showLoader || itemsLoading) {
     return <LoadingState label={t('loading')} />;
   }
 

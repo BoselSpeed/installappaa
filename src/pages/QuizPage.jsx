@@ -15,6 +15,7 @@ import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
 import { cn } from '../utils/cn';
+import { useLoader } from '../hooks/useLoader';
 
 const QuizPage = () => {
   const { lessonId } = useParams();
@@ -26,6 +27,7 @@ const QuizPage = () => {
   const [score, setScore] = useState(0);
   const [loading, setLoading] = useState(true);
   const [quizRecorded, setQuizRecorded] = useState(false);
+  const { showLoader } = useLoader({ loading });
   const { t } = useTranslation();
   const { pick } = useLocalized();
   const { recordQuizResult } = useUserProgress();
@@ -89,7 +91,7 @@ const QuizPage = () => {
     setQuizRecorded(false);
   }, []);
 
-  if (loading) {
+  if (showLoader) {
     return <LoadingState label={t('loading')} />;
   }
 

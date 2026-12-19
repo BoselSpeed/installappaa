@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from '../UI/Icon';
 import { cn } from '../../utils/cn';
+import { Skeleton } from '../UI/Skeleton';
+import { useLoader } from '../../hooks/useLoader';
 
 const UTILITY_LINKS = [
   { to: '/books', key: 'books', icon: 'books' },
@@ -16,6 +18,7 @@ const UTILITY_LINKS = [
 
 const Sidebar = () => {
   const { sections, loading, error } = useSectionsService();
+  const { showLoader } = useLoader({ loading });
   const [books, setBooks] = useState([]);
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
@@ -49,12 +52,17 @@ const Sidebar = () => {
 
   const shell = 'hidden md:block w-64 shrink-0 border-e border-line bg-paper';
 
-  if (loading) {
+  if (showLoader) {
     return (
       <aside className={shell} aria-busy="true">
         <div className="space-y-2 p-4 lg:p-5">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="h-11 animate-pulse rounded-xl bg-surface" />
+            <Skeleton
+              key={i}
+              height="2.75rem"
+              radius="rounded-xl"
+              className="w-full"
+            />
           ))}
         </div>
       </aside>

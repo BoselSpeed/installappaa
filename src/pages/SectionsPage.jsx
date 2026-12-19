@@ -11,6 +11,7 @@ import { Badge } from '../components/UI/Badge';
 import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
+import { useLoader } from '../hooks/useLoader';
 
 const SectionsPage = () => {
   const { sectionId } = useParams();
@@ -21,6 +22,7 @@ const SectionsPage = () => {
   const [selectedSection, setSelectedSection] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { showLoader } = useLoader({ loading });
   const { t } = useTranslation();
   const { pick } = useLocalized();
 
@@ -100,7 +102,7 @@ const SectionsPage = () => {
     return { label: t('lessons'), count: lessonCounts[section.id] || 0 };
   };
 
-  if (loading) {
+  if (showLoader) {
     return <LoadingState label={t('loading')} />;
   }
 
@@ -205,7 +207,7 @@ const SectionsPage = () => {
                   <Icon
                     name="arrowRight"
                     size="md"
-                    className="shrink-0 text-ink-faint transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180"
+                    className="shrink-0 text-ink-faint transition-transform duration-spring ease-spring group-hover:translate-x-0.5 rtl:rotate-180"
                   />
                 </Card>
               ))}

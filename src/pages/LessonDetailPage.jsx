@@ -14,8 +14,10 @@ import { Badge } from '../components/UI/Badge';
 import { Button } from '../components/UI/Button';
 import { ProgressBar } from '../components/UI/ProgressBar';
 import { Spinner } from '../components/UI/Spinner';
+import { EmptyState } from '../components/UI/EmptyState';
 import { Icon } from '../components/UI/Icon';
 import { cn } from '../utils/cn';
+import { useLoader } from '../hooks/useLoader';
 
 const PDFReader = lazy(() =>
   import('../components/Content/PDFReader').then((m) => ({ default: m.PDFReader }))
@@ -33,6 +35,7 @@ const LessonDetailPage = () => {
   const [content, setContent] = useState(null);
   const [siblings, setSiblings] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { showLoader, error, setError } = useLoader({ loading });
   const { markLessonCompleted, addBookmark, removeBookmark, progress, updateReadingStats, checkDailyGoal } = useUserProgress();
   const { loadNotesForLesson, addNote, updateNote, deleteNote } = useNotes();
   const { settings } = useAppSettings();
@@ -57,6 +60,7 @@ const LessonDetailPage = () => {
   useEffect(() => {
     const loadLesson = async () => {
       setLoading(true);
+      setError(null);
       try {
         const [lessonData, contentData, sectionLessons] = await Promise.all([
           lessonsService.getLessonById(lessonId),
@@ -72,8 +76,9 @@ const LessonDetailPage = () => {
           setIsCompleted(progress.completedLessons?.includes(lessonId));
           setIsBookmarked(progress.bookmarkedLessons?.includes(lessonId));
         }
-      } catch (error) {
-        console.error('Error loading lesson:', error);
+      } catch (error_) {
+        console.error('Error loading lesson:', error_);
+        setError(error_);
       } finally {
         setLoading(false);
       }
@@ -81,7 +86,7 @@ const LessonDetailPage = () => {
 
     loadLesson();
     setReadingProgress(0);
-  }, [lessonId, sectionId, progress]);
+  }, [lessonId, sectionId, progress, setError]);
 
   useEffect(() => {
     if (lessonId) {
@@ -193,7 +198,23 @@ const LessonDetailPage = () => {
     }
   };
 
-  if (loading) {
+  if (error) {
+    return (
+      <div className="flex min-h-[50vh] items-center justify-center px-4">
+        <EmptyState
+          icon="info"
+          title={t('error_occurred')}
+          action={
+            <Button variant="secondary" onClick={() => window.location.reload()}>
+              {t('try_again')}
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+
+  if (showLoader) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
         <Spinner size="lg" label={t('loading')} />
@@ -204,7 +225,15 @@ const LessonDetailPage = () => {
   if (!lesson) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center px-4">
-        <p className="text-ink-muted">{t('error_occurred')}</p>
+        <EmptyState
+          icon="info"
+          title={t('error_occurred')}
+          action={
+            <Button variant="secondary" onClick={() => window.location.reload()}>
+              {t('try_again')}
+            </Button>
+          }
+        />
       </div>
     );
   }

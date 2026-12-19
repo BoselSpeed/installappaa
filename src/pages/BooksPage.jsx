@@ -10,6 +10,7 @@ import { LoadingState } from '../components/UI/Spinner';
 import { Button } from '../components/UI/Button';
 import { Icon } from '../components/UI/Icon';
 import { Pagination } from '../components/UI/Pagination';
+import { useLoader } from '../hooks/useLoader';
 
 const PAGE_SIZE = 24;
 
@@ -17,6 +18,7 @@ const BooksPage = () => {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { showLoader } = useLoader({ loading });
   const [searchParams, setSearchParams] = useSearchParams();
   const { t } = useTranslation();
 
@@ -72,7 +74,7 @@ const BooksPage = () => {
   const offset = (currentPage - 1) * PAGE_SIZE;
   const visibleBooks = books.slice(offset, offset + PAGE_SIZE);
 
-  if (loading) {
+  if (showLoader) {
     return <LoadingState label={t('loading')} />;
   }
 

@@ -10,6 +10,7 @@ import { Button } from '../components/UI/Button';
 import { ProgressBar } from '../components/UI/ProgressBar';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
+import { useLoader } from '../hooks/useLoader';
 
 const StatCard = ({ icon, label, value }) => (
   <Card className="p-5 transition-card duration-300 hover:shadow-card-hover sm:p-6">
@@ -23,6 +24,7 @@ const StatCard = ({ icon, label, value }) => (
 
 const StatisticsPage = () => {
   const { progress, loading } = useUserProgress();
+  const { showLoader } = useLoader({ loading });
   const { t } = useTranslation();
   const [stats, setStats] = useState({
     readingTimeMinutes: 0,
@@ -52,7 +54,7 @@ const StatisticsPage = () => {
     }
   }, [progress]);
 
-  if (loading) {
+  if (showLoader) {
     return <LoadingState label={t('loading')} />;
   }
 

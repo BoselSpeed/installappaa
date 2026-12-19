@@ -11,6 +11,7 @@ import { Badge } from '../components/UI/Badge';
 import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
+import { useLoader } from '../hooks/useLoader';
 
 const SearchPage = () => {
   const [searchParams] = useSearchParams();
@@ -18,6 +19,7 @@ const SearchPage = () => {
   const [lessonResults, setLessonResults] = useState([]);
   const [sectionResults, setSectionResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const { showLoader } = useLoader({ loading });
   const [searched, setSearched] = useState(false);
   const { t } = useTranslation();
   const { pick } = useLocalized();
@@ -89,7 +91,7 @@ const SearchPage = () => {
 
       {!query ? (
         <EmptyState icon="search" title={t('search_placeholder')} />
-      ) : loading ? (
+      ) : showLoader ? (
         <LoadingState label={t('loading')} />
       ) : (
         <div className="space-y-10 lg:space-y-12">

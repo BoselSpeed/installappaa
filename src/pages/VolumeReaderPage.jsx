@@ -8,6 +8,9 @@ import { PageShell } from '../components/UI/PageShell';
 import { BackLink } from '../components/UI/BackLink';
 import { Card } from '../components/UI/Card';
 import { Spinner } from '../components/UI/Spinner';
+import { EmptyState } from '../components/UI/EmptyState';
+import { Button } from '../components/UI/Button';
+import { useLoader } from '../hooks/useLoader';
 
 const PDFReader = lazy(() =>
   import('../components/Content/PDFReader').then((m) => ({ default: m.PDFReader }))
@@ -28,6 +31,7 @@ const VolumeReaderPage = () => {
   const [pdfUrl, setPdfUrl] = useState(null);
   const [notFound, setNotFound] = useState(false);
   const [loading, setLoading] = useState(true);
+  const { showLoader, error, setError } = useLoader({ loading });
   const { t } = useTranslation();
   const { pick } = useLocalized();
 
@@ -42,6 +46,7 @@ const VolumeReaderPage = () => {
 
     const load = async () => {
       setLoading(true);
+      setError(null);
       try {
         const data = await booksService.getBookById(bookId);
         if (!data) {
@@ -68,7 +73,7 @@ const VolumeReaderPage = () => {
         if (!cancelled) setPdfUrl(resolved.url);
       } catch (error) {
         console.error('Error loading volume:', error);
-        if (!cancelled) setNotFound(true);
+        if (!cancelled) setError(error);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -79,7 +84,7 @@ const VolumeReaderPage = () => {
       cancelled = true;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [bookId, volumeId]);
+  }, [bookId, volumeId, setError]);
 
   if (notFound) {
     return <Navigate to={`/books/${bookId}`} replace />;
@@ -88,6 +93,30 @@ const VolumeReaderPage = () => {
   const volumeTitle = volume
     ? pick(volume, 'title') || `${t('volume')} ${volume.number || ''}`.trim()
     : '';
+
+  if (error) {
+    return (
+      <PageShell width="reading">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <BackLink to={`/books/${bookId}`}>{pick(book, 'title') || t('books')}</BackLink>
+          <div className="flex min-w-0 items-center gap-3">
+            <h1 className="truncate text-lg font-bold text-ink sm:text-xl lg:text-2xl">
+              {volumeTitle}
+            </h1>
+          </div>
+        </div>
+        <EmptyState
+          icon="info"
+          title={t('error_occurred')}
+          action={
+            <Button variant="secondary" onClick={() => window.location.reload()}>
+              {t('try_again')}
+            </Button>
+          }
+        />
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell width="reading">
@@ -102,7 +131,7 @@ const VolumeReaderPage = () => {
         </div>
       </div>
 
-      {loading ? (
+      {showLoader ? (
         <PDFSkeleton label={t('pdf_loading')} />
       ) : pdfUrl ? (
         <Suspense fallback={<PDFSkeleton label={t('pdf_loading')} />}>

@@ -14,12 +14,14 @@ import { Badge } from '../components/UI/Badge';
 import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
+import { useLoader } from '../hooks/useLoader';
 
 const BookDetailPage = () => {
   const { bookId } = useParams();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const { showLoader } = useLoader({ loading });
   const { t } = useTranslation();
   const { pick } = useLocalized();
   const { getState, download, remove } = useVolumeDownloads(book);
@@ -46,7 +48,7 @@ const BookDetailPage = () => {
     };
   }, [bookId]);
 
-  if (loading) {
+  if (showLoader) {
     return <LoadingState label={t('loading')} />;
   }
 
