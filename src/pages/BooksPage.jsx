@@ -9,15 +9,20 @@ import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Button } from '../components/UI/Button';
 import { Icon } from '../components/UI/Icon';
+import { Pagination } from '../components/UI/Pagination';
+
+const PAGE_SIZE = 24;
 
 const BooksPage = () => {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { t } = useTranslation();
 
   const category = searchParams.get('category') || '';
+  const parsedPage = Number.parseInt(searchParams.get('page') || '', 10);
+  const requestedPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   useEffect(() => {
     let cancelled = false;
@@ -42,6 +47,30 @@ const BooksPage = () => {
       cancelled = true;
     };
   }, [category]);
+
+  const totalPages = Math.max(1, Math.ceil(books.length / PAGE_SIZE));
+  const currentPage = loading ? requestedPage : Math.min(requestedPage, totalPages);
+
+  useEffect(() => {
+    if (loading || requestedPage === currentPage) return;
+    const next = new URLSearchParams(searchParams);
+    if (currentPage > 1) next.set('page', String(currentPage));
+    else next.delete('page');
+    setSearchParams(next, { replace: true });
+  }, [loading, requestedPage, currentPage, searchParams, setSearchParams]);
+
+  const hrefFor = (page) => {
+    const params = new URLSearchParams(searchParams);
+    if (page > 1) params.set('page', String(page));
+    else params.delete('page');
+    const query = params.toString();
+    return query ? `/books?${query}` : '/books';
+  };
+
+  // The only 1-based to 0-based conversion. Everything above and below this
+  // line works in 1-based page numbers.
+  const offset = (currentPage - 1) * PAGE_SIZE;
+  const visibleBooks = books.slice(offset, offset + PAGE_SIZE);
 
   if (loading) {
     return <LoadingState label={t('loading')} />;
@@ -94,11 +123,13 @@ const BooksPage = () => {
         />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
-          {books.map((book) => (
+          {visibleBooks.map((book) => (
             <BookCard key={book.id} book={book} />
           ))}
         </div>
       )}
+
+      <Pagination page={currentPage} totalPages={totalPages} hrefFor={hrefFor} />
     </PageShell>
   );
 };
