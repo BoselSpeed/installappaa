@@ -5,6 +5,7 @@ import { BookCard } from '../components/UI/BookCard';
 import { useTranslation } from 'react-i18next';
 import { PageShell } from '../components/UI/PageShell';
 import { PageHeader } from '../components/UI/PageHeader';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Button } from '../components/UI/Button';
@@ -101,6 +102,14 @@ const BooksPage = () => {
 
   return (
     <PageShell width="wide">
+      <Breadcrumbs
+        items={[
+          { label: t('home'), to: '/' },
+          ...(category ? [{ label: t('books'), to: '/books' }] : []),
+          { label: category || t('books') },
+        ]}
+        className="mb-4"
+      />
       <PageHeader title={title} description={description} />
 
       {category && (

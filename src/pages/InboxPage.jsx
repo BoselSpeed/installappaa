@@ -6,6 +6,7 @@ import { lessonsService, booksService } from '../services/appService';
 import { lessonUrl, useLocalized } from '../utils/helpers';
 import { PageShell } from '../components/UI/PageShell';
 import { PageHeader } from '../components/UI/PageHeader';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
 import { Icon } from '../components/UI/Icon';
@@ -83,6 +84,10 @@ const InboxPage = () => {
 
   return (
     <PageShell width="narrow" className="space-y-6">
+      <Breadcrumbs
+        items={[{ label: t('home'), to: '/' }, { label: t('inbox') }]}
+        className="mb-4"
+      />
       <PageHeader title={t('inbox')} description={t('inbox_hint')} />
 
       {items.length === 0 ? (

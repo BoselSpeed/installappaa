@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocalized, lessonUrl } from '../utils/helpers';
 import { PageShell } from '../components/UI/PageShell';
 import { PageHeader, SectionTitle } from '../components/UI/PageHeader';
-import { BackLink } from '../components/UI/BackLink';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Badge } from '../components/UI/Badge';
 import { Button } from '../components/UI/Button';
@@ -210,9 +210,15 @@ const QuizPage = () => {
 
   return (
     <PageShell width="narrow">
-      <BackLink to={backLink} className="mb-4">
-        {t('back_to_lesson')}
-      </BackLink>
+      <Breadcrumbs
+        items={[
+          { label: t('home'), to: '/' },
+          { label: t('books'), to: '/books' },
+          ...(lesson ? [{ label: pick(lesson, 'title'), to: lessonUrl(lesson) }] : []),
+          { label: pick(quiz, 'title') },
+        ]}
+        className="mb-4"
+      />
 
       <div className="mb-6 mt-4 sm:mb-8">
         <PageHeader title={pick(quiz, 'title')} />

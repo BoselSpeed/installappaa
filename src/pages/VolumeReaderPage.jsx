@@ -5,7 +5,7 @@ import { resolveReadableVolumeUrl } from '../services/volumeStorage';
 import { useTranslation } from 'react-i18next';
 import { useLocalized } from '../utils/helpers';
 import { PageShell } from '../components/UI/PageShell';
-import { BackLink } from '../components/UI/BackLink';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Spinner } from '../components/UI/Spinner';
 import { EmptyState } from '../components/UI/EmptyState';
@@ -93,12 +93,18 @@ const VolumeReaderPage = () => {
   const volumeTitle = volume
     ? pick(volume, 'title') || `${t('volume')} ${volume.number || ''}`.trim()
     : '';
+  const crumbs = [
+    { label: t('home'), to: '/' },
+    { label: t('books'), to: '/books' },
+    { label: pick(book, 'title') || t('books'), to: `/books/${bookId}` },
+    { label: volumeTitle || t('volume') },
+  ];
 
   if (error) {
     return (
       <PageShell width="reading">
+        <Breadcrumbs items={crumbs} className="mb-4" />
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <BackLink to={`/books/${bookId}`}>{pick(book, 'title') || t('books')}</BackLink>
           <div className="flex min-w-0 items-center gap-3">
             <h1 className="truncate text-lg font-bold text-ink sm:text-xl lg:text-2xl">
               {volumeTitle}
@@ -120,10 +126,8 @@ const VolumeReaderPage = () => {
 
   return (
     <PageShell width="reading">
+      <Breadcrumbs items={crumbs} className="mb-4" />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <BackLink to={`/books/${bookId}`}>
-          {pick(book, 'title') || t('books')}
-        </BackLink>
         <div className="flex min-w-0 items-center gap-3">
           <h1 className="truncate text-lg font-bold text-ink sm:text-xl lg:text-2xl">
             {volumeTitle}

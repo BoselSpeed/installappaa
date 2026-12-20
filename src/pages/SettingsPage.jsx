@@ -3,6 +3,7 @@ import { useAppSettings } from '../hooks/useAppSettings';
 import { useTranslation } from 'react-i18next';
 import { PageShell } from '../components/UI/PageShell';
 import { PageHeader, SectionTitle } from '../components/UI/PageHeader';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Button } from '../components/UI/Button';
 import { LoadingState } from '../components/UI/Spinner';
@@ -67,6 +68,10 @@ const SettingsPage = () => {
 
   return (
     <PageShell width="narrow">
+      <Breadcrumbs
+        items={[{ label: t('home'), to: '/' }, { label: t('settings') }]}
+        className="mb-4"
+      />
       <PageHeader title={t('settings')} />
 
       {status && (

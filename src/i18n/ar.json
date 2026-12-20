@@ -6,6 +6,8 @@
   "browse_sections": "تصفح الأقسام",
   "search_placeholder": "ابحث في الدروس...",
   "sections": "الأقسام",
+  "breadcrumb": "مسار التنقل",
+  "breadcrumb_show_all": "إظهار كل عناصر مسار التنقل",
   "lessons": "الدروس",
   "completed": "مكتمل",
   "in_progress": "قيد التنفيذ",

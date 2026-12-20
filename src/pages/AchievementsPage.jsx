@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ACHIEVEMENTS } from '../utils/achievements';
 import { PageShell } from '../components/UI/PageShell';
 import { PageHeader } from '../components/UI/PageHeader';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Badge } from '../components/UI/Badge';
 import { EmptyState } from '../components/UI/EmptyState';
@@ -48,6 +49,10 @@ const AchievementsPage = () => {
 
   return (
     <PageShell width="reading">
+      <Breadcrumbs
+        items={[{ label: t('home'), to: '/' }, { label: t('achievements') }]}
+        className="mb-4"
+      />
       <PageHeader
         title={t('achievements')}
         description={`${t('badges_earned')}: ${earnedCount} / ${totalBadges}`}

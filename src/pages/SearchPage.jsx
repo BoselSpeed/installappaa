@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { lessonUrl, useLocalized, highlight } from '../utils/helpers';
 import { PageShell } from '../components/UI/PageShell';
 import { SectionTitle } from '../components/UI/PageHeader';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Badge } from '../components/UI/Badge';
 import { EmptyState } from '../components/UI/EmptyState';
@@ -85,6 +86,10 @@ const SearchPage = () => {
 
   return (
     <PageShell width="reading">
+      <Breadcrumbs
+        items={[{ label: t('home'), to: '/' }, { label: t('search') }]}
+        className="mb-4"
+      />
       <div className="mb-8 sm:mb-10">
         <SearchBar placeholder={t('search_placeholder')} />
       </div>

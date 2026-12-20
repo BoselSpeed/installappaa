@@ -6,6 +6,8 @@
   "browse_sections": "Browse Sections",
   "search_placeholder": "Search lessons...",
   "sections": "Sections",
+  "breadcrumb": "Breadcrumb",
+  "breadcrumb_show_all": "Show all breadcrumb items",
   "lessons": "Lessons",
   "completed": "Completed",
   "in_progress": "In Progress",

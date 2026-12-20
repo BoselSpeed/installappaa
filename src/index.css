@@ -215,6 +215,48 @@
     @apply mx-auto w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-12;
   }
 
+  /* Breadcrumbs. Separators live in CSS (not in the markup) so screen readers
+     announce the crumb labels only, never a "slash" between every item. */
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .breadcrumbs__item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .breadcrumbs__item[hidden] {
+    display: none;
+  }
+
+  .breadcrumbs__item + .breadcrumbs__item::before {
+    content: '/';
+    flex: 0 0 auto;
+    padding-inline: 0.5rem;
+    color: var(--color-ink-faint);
+    font-size: 0.875rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .breadcrumbs__link,
+  .breadcrumbs__current {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .breadcrumbs__more {
+    font-size: 1rem;
+  }
+
   .reading-width {
     @apply max-w-prose;
   }

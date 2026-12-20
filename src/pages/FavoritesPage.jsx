@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { lessonUrl, useLocalized } from '../utils/helpers';
 import { PageShell } from '../components/UI/PageShell';
 import { PageHeader, SectionTitle } from '../components/UI/PageHeader';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Badge } from '../components/UI/Badge';
 import { Button } from '../components/UI/Button';
@@ -93,6 +94,10 @@ const FavoritesPage = () => {
 
   return (
     <PageShell width="wide">
+      <Breadcrumbs
+        items={[{ label: t('home'), to: '/' }, { label: t('favorites') }]}
+        className="mb-4"
+      />
       <PageHeader title={t('favorites')} />
 
       {totalCount === 0 ? (

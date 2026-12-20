@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocalized } from '../utils/helpers';
 import { PageShell } from '../components/UI/PageShell';
 import { SectionTitle } from '../components/UI/PageHeader';
-import { BackLink } from '../components/UI/BackLink';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Badge } from '../components/UI/Badge';
 import { EmptyState } from '../components/UI/EmptyState';
 import { LoadingState } from '../components/UI/Spinner';
@@ -82,9 +82,14 @@ const BookDetailPage = () => {
 
   return (
     <PageShell width="reading">
-      <BackLink to="/books" className="mb-4">
-        {t('books')}
-      </BackLink>
+      <Breadcrumbs
+        items={[
+          { label: t('home'), to: '/' },
+          { label: t('books'), to: '/books' },
+          { label: pick(book, 'title') },
+        ]}
+        className="mb-4"
+      />
 
       <div className="mt-4 flex flex-col gap-6 sm:gap-8 md:flex-row md:gap-10">
         <div className="mx-auto w-40 shrink-0 sm:w-48 md:mx-0 md:w-56">

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocalized } from '../utils/helpers';
 import { PageShell } from '../components/UI/PageShell';
 import { PageHeader } from '../components/UI/PageHeader';
-import { BackLink } from '../components/UI/BackLink';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Badge } from '../components/UI/Badge';
 import { EmptyState } from '../components/UI/EmptyState';
@@ -127,6 +127,10 @@ const SectionsPage = () => {
     <PageShell width="wide">
       {!selectedSection ? (
         <>
+          <Breadcrumbs
+            items={[{ label: t('home'), to: '/' }, { label: t('sections') }]}
+            className="mb-4"
+          />
           <PageHeader title={t('sections')} />
 
           {sections.length === 0 ? (
@@ -167,9 +171,14 @@ const SectionsPage = () => {
         </>
       ) : (
         <>
-          <BackLink to="/sections" className="mb-4">
-            {t('previous')} · {t('sections')}
-          </BackLink>
+          <Breadcrumbs
+            items={[
+              { label: t('home'), to: '/' },
+              { label: t('sections'), to: '/sections' },
+              { label: pick(selectedSection, 'title') },
+            ]}
+            className="mb-4"
+          />
 
           <header className="mb-6 mt-4 sm:mb-8">
             <h1 className="text-[1.5rem] font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">

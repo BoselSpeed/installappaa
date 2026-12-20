@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ACHIEVEMENTS } from '../utils/achievements';
 import { PageShell } from '../components/UI/PageShell';
 import { PageHeader, SectionTitle } from '../components/UI/PageHeader';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Badge } from '../components/UI/Badge';
 import { Button } from '../components/UI/Button';
@@ -65,6 +66,10 @@ const StatisticsPage = () => {
 
   return (
     <PageShell width="reading">
+      <Breadcrumbs
+        items={[{ label: t('home'), to: '/' }, { label: t('stats') }]}
+        className="mb-4"
+      />
       <PageHeader title={t('stats')} />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

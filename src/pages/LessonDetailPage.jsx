@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { useParams, Link, useSearchParams } from 'react-router-dom';
-import { lessonsService, lessonContentService, notesService } from '../services/appService';
+import { lessonsService, lessonContentService, notesService, booksService } from '../services/appService';
 import { useUserProgress } from '../hooks/useUserProgress';
 import { useNotes } from '../hooks/useNotes';
 import { useAppSettings } from '../hooks/useAppSettings';
@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { sectionUrl, useLocalized } from '../utils/helpers';
 import { PageShell } from '../components/UI/PageShell';
 import { SectionTitle } from '../components/UI/PageHeader';
-import { BackLink } from '../components/UI/BackLink';
+import { Breadcrumbs } from '../components/UI/Breadcrumbs';
 import { Card } from '../components/UI/Card';
 import { Badge } from '../components/UI/Badge';
 import { Button } from '../components/UI/Button';
@@ -32,6 +32,7 @@ const fontSizeClass = {
 const LessonDetailPage = () => {
   const { sectionId, lessonId } = useParams();
   const [lesson, setLesson] = useState(null);
+  const [book, setBook] = useState(null);
   const [content, setContent] = useState(null);
   const [siblings, setSiblings] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -62,15 +63,17 @@ const LessonDetailPage = () => {
       setLoading(true);
       setError(null);
       try {
-        const [lessonData, contentData, sectionLessons] = await Promise.all([
+        const [lessonData, contentData, sectionLessons, bookData] = await Promise.all([
           lessonsService.getLessonById(lessonId),
           lessonContentService.getLessonContent(lessonId),
-          lessonsService.getLessonsBySection(sectionId)
+          lessonsService.getLessonsBySection(sectionId),
+          booksService.getBookById(sectionId)
         ]);
 
         setLesson(lessonData);
         setContent(contentData);
         setSiblings(sectionLessons);
+        setBook(bookData);
 
         if (progress) {
           setIsCompleted(progress.completedLessons?.includes(lessonId));
@@ -282,9 +285,19 @@ const LessonDetailPage = () => {
 
   return (
     <PageShell width="reading">
-      <BackLink to={sectionUrl(sectionId)} className="mb-4">
-        {t('previous')} · {t('browse_sections')}
-      </BackLink>
+      <Breadcrumbs
+        items={[
+          { label: t('home'), to: '/' },
+          ...(book
+            ? [
+                { label: t('books'), to: '/books' },
+                { label: pick(book, 'title'), to: sectionUrl(sectionId) },
+              ]
+            : [{ label: t('sections'), to: '/sections' }]),
+          { label: pick(lesson, 'title') },
+        ]}
+        className="mb-4"
+      />
 
       <header className="mb-6 mt-4 sm:mb-8">
         <h1 className="text-[1.5rem] font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">
