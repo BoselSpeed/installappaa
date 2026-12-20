@@ -129,7 +129,7 @@ const FavoritesPage = () => {
                   <Card key={book.id} interactive className="group relative overflow-hidden">
                     <Link
                       to={`/books/${book.id}`}
-                      className="block focus-visible:outline-none"
+                      className="block focus-ring-inset"
                     >
                       <div className="flex aspect-[3/4] items-center justify-center overflow-hidden border-b border-line bg-surface-quiet">
                         <BookCover
@@ -172,7 +172,7 @@ const FavoritesPage = () => {
                   <Card key={lesson.id} interactive className="relative">
                     <Link
                       to={lessonUrl(lesson)}
-                      className="block p-5 focus-visible:outline-none sm:p-6"
+                      className="block p-5 focus-ring-inset sm:p-6"
                     >
                       <h2 className="pe-10 text-lg font-bold leading-snug text-ink">
                         {pick(lesson, 'title')}

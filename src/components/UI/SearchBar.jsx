@@ -201,7 +201,7 @@ const SearchBar = ({ placeholder, onSearch }) => {
                 <button
                   type="button"
                   onClick={() => handleSuggestionClick(suggestion)}
-                  className="flex w-full min-h-[44px] items-center gap-2 px-4 py-2 text-start text-sm text-ink-body transition-colors duration-200 last:border-b-0 hover:bg-surface"
+                  className="flex w-full min-h-[44px] items-center gap-2 px-4 py-2 text-start text-sm text-ink-body transition-colors duration-200 last:border-b-0 hover:bg-surface focus-ring-inset"
                 >
                   <Icon name="history" size="sm" className="shrink-0 text-ink-faint" />
                   {suggestion}

@@ -45,7 +45,7 @@ const BottomNav = () => {
               aria-current={active ? 'page' : undefined}
               aria-label={showCount ? `${t(item.key)} ${count}` : t(item.key)}
               className={cn(
-                'flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-[0.6875rem] font-medium transition-colors duration-200',
+                'flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-[0.6875rem] font-medium transition-colors duration-200 focus-ring-inset',
                 active ? 'text-ink' : 'text-ink-muted hover:text-ink'
               )}
             >

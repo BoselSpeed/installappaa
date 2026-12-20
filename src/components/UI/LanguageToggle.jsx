@@ -23,7 +23,7 @@ const LanguageToggle = () => {
             key={code}
             onClick={() => updateLanguage(code)}
             className={cn(
-              'inline-flex min-h-[44px] items-center rounded-[0.625rem] px-3 text-sm font-medium transition-card duration-300',
+              'inline-flex min-h-[44px] items-center rounded-[0.625rem] px-3 text-sm font-medium transition-card duration-300 focus-ring-inset',
               active
                 ? 'bg-ink text-on-accent'
                 : 'text-ink-muted hover:bg-surface hover:text-ink'

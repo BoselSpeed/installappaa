@@ -94,7 +94,7 @@ const Sidebar = () => {
                 to={item.to}
                 aria-current={isActive(item.to) ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-card duration-300',
+                  'flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-card duration-300 focus-ring-inset',
                   isActive(item.to)
                     ? 'bg-ink text-on-accent'
                     : 'text-ink-soft hover:bg-surface hover:text-ink'
@@ -123,7 +123,7 @@ const Sidebar = () => {
                     to={to}
                     aria-current={active ? 'page' : undefined}
                     className={cn(
-                      'flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-card duration-300',
+                      'flex min-h-[44px] items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-card duration-300 focus-ring-inset',
                       active ? 'bg-surface text-ink' : 'text-ink-muted hover:bg-surface hover:text-ink'
                     )}
                   >

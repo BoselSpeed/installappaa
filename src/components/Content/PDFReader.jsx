@@ -1880,7 +1880,7 @@ const PDFReader = ({ pdfUrl, fileName, storageKey, initialPage, onPageChange, on
                     type="checkbox"
                     checked={nightMode}
                     onChange={toggleNightMode}
-                    className="h-4 w-4 rounded border-line bg-paper text-ink focus:ring-ink"
+                    className="h-4 w-4 rounded border-line bg-paper text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
                   />
                   <span className="text-sm text-ink">{t('night_mode')}</span>
                 </label>
