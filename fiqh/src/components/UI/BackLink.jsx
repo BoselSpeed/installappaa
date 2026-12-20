@@ -15,7 +15,7 @@ const BackLink = ({ to, children, className = '', icon = true }) => (
       <Icon
         name="arrowRight"
         size="sm"
-        className="rtl:rotate-180 transition-transform duration-200 group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5"
+        className="rtl:rotate-180 transition-transform duration-spring ease-spring group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5"
       />
     )}
     {children}

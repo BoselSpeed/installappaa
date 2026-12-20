@@ -126,7 +126,7 @@ const FavoritesPage = () => {
                       <div className="flex aspect-[3/4] items-center justify-center overflow-hidden border-b border-line bg-surface-quiet">
                         <BookCover
                           book={book}
-                          imageClassName="transition-transform duration-300 group-hover:scale-[1.02]"
+                          imageClassName="transition-transform duration-spring ease-spring group-hover:scale-[1.02]"
                         />
                       </div>
                       <div className="flex flex-col gap-2 p-5">

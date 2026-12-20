@@ -63,9 +63,11 @@ module.exports = {
       },
       transitionDuration: {
         DEFAULT: '200ms',
+        spring: 'var(--duration-spring)',
       },
       transitionTimingFunction: {
         DEFAULT: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        spring: 'var(--ease-spring)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

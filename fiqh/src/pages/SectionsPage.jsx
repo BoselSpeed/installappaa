@@ -205,7 +205,7 @@ const SectionsPage = () => {
                   <Icon
                     name="arrowRight"
                     size="md"
-                    className="shrink-0 text-ink-faint transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180"
+                    className="shrink-0 text-ink-faint transition-transform duration-spring ease-spring group-hover:translate-x-0.5 rtl:rotate-180"
                   />
                 </Card>
               ))}
