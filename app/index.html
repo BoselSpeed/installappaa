@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // ASCII entry point: load the bundled app from its Arabic-named folder
+      // while keeping this URL simple to link to from the landing page.
+      document.write('<base href="' + new URL('../تطبيق الفقه/', location.href).href + '">');
+      if (/\/index\.html$/.test(location.pathname)) {
+        history.replaceState(null, '', new URL('.', location.href).href);
+      }
+    </script>
+    <link rel="icon" href="favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="تطبيق الفقه — موسوعة كتب التوحيد والعقيدة، تعمل بدون إنترنت" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="تطبيق الفقه" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>تطبيق الفقه</title>
+    <script>
+      (function () {
+        try {
+          var uid = localStorage.getItem('userId');
+          if (!uid) return;
+          var raw = localStorage.getItem('fiqh_settings_' + uid);
+          if (!raw) return;
+          if (JSON.parse(raw).theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="assets/index-13416644.js"></script>
+    <link rel="stylesheet" href="assets/index-5d141532.css">
+    <link rel="manifest" href="manifest.webmanifest">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

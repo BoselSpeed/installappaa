@@ -590,7 +590,8 @@
     if (view && lane) {
         var cards = lane.children;
         var x = 0,
-            minX = 0,
+            lo = 0,
+            hi = 0,
             vel = 0,
             snap = null,
             raf = null;
@@ -606,6 +607,13 @@
         var prevB = document.getElementById("prev");
         var nextB = document.getElementById("next");
         var count = document.getElementById("count");
+        var rtl = document.documentElement.dir === "rtl" || getComputedStyle(document.documentElement).direction === "rtl";
+
+        function lead(el) {
+            var r = el.getBoundingClientRect(),
+                v = view.getBoundingClientRect();
+            return rtl ? v.right - r.right : r.left - v.left;
+        }
 
         function pad2(n) {
             return (n < 10 ? "0" : "") + n;
@@ -640,10 +648,24 @@
         }
 
         function measure() {
-            padL = parseFloat(getComputedStyle(lane).paddingLeft) || 0;
-            minX = Math.min(0, view.clientWidth - lane.scrollWidth);
-            if (x < minX) x = minX;
-            if (x > 0) x = 0;
+            padL = parseFloat(getComputedStyle(lane)[rtl ? "paddingRight" : "paddingLeft"]) || 0;
+            var leftMost = Infinity,
+                rightMost = -Infinity;
+            for (var i = 0; i < cards.length; i++) {
+                var r = cards[i].getBoundingClientRect();
+                if (r.left < leftMost) leftMost = r.left;
+                if (r.right > rightMost) rightMost = r.right;
+            }
+            var contentWidth = rightMost - leftMost + padL;
+            if (rtl) {
+                lo = 0;
+                hi = Math.max(0, contentWidth - view.clientWidth);
+            } else {
+                lo = Math.min(0, view.clientWidth - contentWidth);
+                hi = 0;
+            }
+            if (x < lo) x = lo;
+            if (x > hi) x = hi;
             draw();
         }
 
@@ -651,7 +673,7 @@
             var best = 0,
                 bestD = Infinity;
             for (var i = 0; i < cards.length; i++) {
-                var d = Math.abs(cards[i].offsetLeft + x - padL);
+                var d = Math.abs(lead(cards[i]) - padL);
                 if (d < bestD) {
                     bestD = d;
                     best = i;
@@ -676,8 +698,8 @@
                 idx = i;
                 count.textContent = pad2(i + 1) + " / " + pad2(cards.length);
             }
-            prevB.disabled = x >= -1;
-            nextB.disabled = x <= minX + 1;
+            prevB.disabled = rtl ? x <= 1 : x >= -1;
+            nextB.disabled = rtl ? x >= hi - 1 : x <= lo + 1;
         }
 
         function loop() {
@@ -691,12 +713,12 @@
                 if (Math.abs(vel) > 0.1) {
                     x += vel;
                     vel *= 0.92;
-                    if (x > 0) {
-                        x = 0;
+                    if (x > hi) {
+                        x = hi;
                         vel = 0;
                     }
-                    if (x < minX) {
-                        x = minX;
+                    if (x < lo) {
+                        x = lo;
                         vel = 0;
                     }
                 } else {
@@ -718,7 +740,7 @@
 
         function goTo(i) {
             i = Math.max(0, Math.min(cards.length - 1, i));
-            snap = Math.max(minX, Math.min(0, -(cards[i].offsetLeft - padL)));
+            snap = Math.max(lo, Math.min(hi, x + (rtl ? 1 : -1) * (lead(cards[i]) - padL)));
             kick();
         }
         prevB.addEventListener("click", function() {
@@ -740,7 +762,7 @@
         });
         view.addEventListener("pointermove", function(e) {
             if (!down) return;
-            var travel = e.clientX - startPointer;
+            var travel = rtl ? startPointer - e.clientX : e.clientX - startPointer;
             if (!promoted) {
                 if (Math.abs(travel) < 8) return;
                 promoted = true;
@@ -750,11 +772,11 @@
                 } catch (err) {}
             }
             x = startX + travel;
-            if (x > 0) x = x * 0.35;
-            if (x < minX) x = minX + (x - minX) * 0.35;
+            if (x > hi) x = hi + (x - hi) * 0.35;
+            if (x < lo) x = lo + (x - lo) * 0.35;
             var now = performance.now(),
                 dt = now - lastT;
-            if (dt > 0) vel = (e.clientX - lastP) / dt * 15;
+            if (dt > 0) vel = (rtl ? lastP - e.clientX : e.clientX - lastP) / dt * 15;
             lastP = e.clientX;
             lastT = now;
             kick();
@@ -768,8 +790,8 @@
             }
             promoted = false;
             view.classList.remove("dragging");
-            if (x > 0 || x < minX) {
-                snap = x > 0 ? 0 : minX;
+            if (x < lo || x > hi) {
+                snap = x < lo ? lo : hi;
                 vel = 0;
             }
             /* nudge the chain so the cards settle back through zero instead of stopping flat */
