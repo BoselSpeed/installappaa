@@ -824,6 +824,60 @@
         measure();
     }
 
+    /* ---------- account menu ---------- */
+    var avatarBtn = document.getElementById("avatarbtn");
+    var userMenu = document.getElementById("usermenu");
+    var userWrap = document.querySelector(".user-wrap");
+
+    if (avatarBtn && userMenu && userWrap) {
+        function setMenu(open) {
+            userWrap.classList.toggle("open", open);
+            avatarBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            if (open) Sound.play("openq"); else Sound.play("closeq");
+        }
+        avatarBtn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            setMenu(!userWrap.classList.contains("open"));
+        });
+        userMenu.addEventListener("click", function(e) {
+            if (e.target.closest("[role=menuitem]")) setMenu(false);
+        });
+        document.addEventListener("click", function(e) {
+            if (!userWrap.contains(e.target)) setMenu(false);
+        });
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") setMenu(false);
+        });
+    }
+
+    /* ---------- bottom navigation ---------- */
+    var tabs = document.querySelectorAll(".bottomnav .tab");
+    if (tabs.length) {
+        function setActiveTab(hash) {
+            tabs.forEach(function(tab) {
+                var active = tab.getAttribute("href") === hash;
+                tab.classList.toggle("tab-active", active);
+                tab.setAttribute("aria-current", active ? "page" : "false");
+            });
+        }
+        setActiveTab(location.hash || "#home");
+        tabs.forEach(function(tab) {
+            tab.addEventListener("click", function(e) {
+                var href = this.getAttribute("href");
+                if (href && href.startsWith("#")) {
+                    e.preventDefault();
+                    setActiveTab(href);
+                    history.pushState(null, "", href);
+                    Sound.play("press");
+                    var target = document.querySelector(href);
+                    if (target) {
+                        window.scrollTo({ top: target.offsetTop - parseInt(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, behavior: "auto" });
+                    }
+                }
+            });
+        });
+    }
+
     /* ---------- delegated interface voices ---------- */
     window.addEventListener("click", function(e) {
         if (e.target.closest(".sbtn")) return;

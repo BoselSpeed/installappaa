@@ -29,6 +29,26 @@
                         aria-controls="drawer">
                     <span></span><span></span><span></span>
                 </button>
+                <div class="user-wrap">
+                    <button class="avatar"
+                            id="avatarbtn"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-controls="usermenu"
+                            aria-label="حساب المستخدم">
+                        <span class="avatar-img" style="background:var(--sky)"></span>
+                    </button>
+                    <div class="usermenu" id="usermenu" role="menu" aria-labelledby="avatarbtn" hidden>
+                        <div class="menu-label">
+                            <p class="menu-name">مستخدم تجريبي</p>
+                            <p class="menu-email">user@example.com</p>
+                        </div>
+                        <a role="menuitem" href="#profile">الملف الشخصي</a>
+                        <a role="menuitem" href="#settings">الإعدادات</a>
+                        <hr role="separator" aria-orientation="horizontal">
+                        <a role="menuitem" href="#signout">تسجيل الخروج</a>
+                    </div>
+                </div>
             </div>
         </header>
         <div class="scrim" id="scrim"></div>
@@ -472,6 +492,84 @@
                     </div>
                 </div>
             </section>
+
+            <!-- UI components showcase -->
+            <section class="pad" id="components">
+                <div class="shell center">
+                    <span class="eyebrow rv">مكونات واجهة المستخدم</span>
+                    <h2 class="h2 rv">قيم المفاتيح والأشرطة والمؤشرات.</h2>
+                    <p class="lede rv d1">قائمة الحساب، شريط التنقل السفلي، شريط التمرير، ومؤشرات التقدم.</p>
+                </div>
+
+                <!-- marquee -->
+                <div class="comp-card rv d1">
+                    <h3 class="comp-title">شريط التمرير المتحرك</h3>
+                    <div class="marquee-wrap">
+                        <div class="marquee" aria-label="أحدث العروض">
+                            <div class="marquee-content">
+                                <span class="marquee-item"><b>عرض جديد:</b> ٢٩ كتابًا و١٤٦ مجلدًا في متناول يدك.</span>
+                                <span class="marquee-item"><b>قارئ PDF:</b> تكبير، فهرس قابل للبحث، وحفظ موضع القراءة.</span>
+                                <span class="marquee-item"><b>دون اتصال:</b> المكتبة تعمل حتى في الطائرة.</span>
+                                <span class="marquee-item"><b>ملاحظات وإبرازات:</b> احفظ أفكارك من أي صفحة.</span>
+                                <span class="marquee-item"><b>عرض جديد:</b> ٢٩ كتابًا و١٤٦ مجلدًا في متناول يدك.</span>
+                                <span class="marquee-item"><b>قارئ PDF:</b> تكبير، فهرس قابل للبحث، وحفظ موضع القراءة.</span>
+                                <span class="marquee-item"><b>دون اتصال:</b> المكتبة تعمل حتى في الطائرة.</span>
+                                <span class="marquee-item"><b>ملاحظات وإبرازات:</b> احفظ أفكارك من أي صفحة.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="comp-note">يتوقف عند المرور بالمؤشر، ويقف تماماً عند تفضيل تقليل الحركة.</p>
+                </div>
+
+                <!-- progress indicators -->
+                <div class="comp-grid rv d2">
+                    <div class="comp-card">
+                        <h3 class="comp-title">مؤشر غير محدد</h3>
+                        <div class="spinner-wrap" role="progressbar" aria-label="جارٍ التحميل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="spinner"></div>
+                        </div>
+                        <p class="comp-note">تُستخدم عندما يبقى العمل غير معروف الحجم.</p>
+                    </div>
+                    <div class="comp-card">
+                        <h3 class="comp-title">حلقة تقدم محددة</h3>
+                        <div class="ring-wrap" role="progressbar" aria-label="التقدم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+                            <svg class="ring" viewBox="0 0 48 48">
+                                <circle class="ring-track" cx="24" cy="24" r="18"></circle>
+                                <circle class="ring-progress" cx="24" cy="24" r="18" style="stroke-dasharray:113; stroke-dashoffset:36;"></circle>
+                            </svg>
+                            <span class="ring-text">68%</span>
+                        </div>
+                        <p class="comp-note">تُستخدم عندما يمتلئ قوس دائري صغر toward الإكمال.</p>
+                    </div>
+                    <div class="comp-card">
+                        <h3 class="comp-title">شريط تقدم خطي</h3>
+                        <progress class="progressbar" value="68" max="100"></progress>
+                        <p class="comp-note">تُستخدم عندما تسع المساحة trackًا قابلاً للقراءة.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- bottom navigation -->
+            <nav class="bottomnav" aria-label="التنقل السفلي">
+                <a href="#home" class="tab tab-active" aria-current="page">
+                    <span class="tab-icon"><svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+                    <span class="tab-label">الرئيسية</span>
+                </a>
+                <a href="#library" class="tab">
+                    <span class="tab-icon"><svg viewBox="0 0 24 24"><path d="M4 7v10a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2m0 0V5a2 2 0 012-2h12a2 2 0 012 2v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+                    <span class="tab-label">المكتبة</span>
+                </a>
+                <a href="#inbox" class="tab">
+                    <span class="tab-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+                    <span class="tab-label">الوارد</span>
+                    <span class="tab-badge">5</span>
+                </a>
+                <a href="#profile" class="tab">
+                    <span class="tab-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+                    <span class="tab-label">الحساب</span>
+                </a>
+            </nav>
+
         </main>
         <footer class="foot">
             <div class="shell">

@@ -2162,3 +2162,392 @@ body.lock .up {
     outline: 2px solid var(--ink);
     outline-offset: 3px
 }
+
+/* ---------- account menu (user menu) ---------- */
+.user-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    background: var(--gloss);
+    box-shadow: var(--lift), var(--lip);
+    transition: transform .18s var(--ease), box-shadow .18s var(--ease), background-image .16s linear
+}
+
+.avatar:active {
+    transform: translateY(1px);
+    background: var(--gloss-down);
+    box-shadow: var(--sink)
+}
+
+.avatar:focus-visible {
+    outline: 3px solid var(--jade-ink);
+    outline-offset: 2px
+}
+
+.avatar-img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    font-size: .85rem;
+    color: #333333;
+    background: linear-gradient(155deg, #ffffff, var(--plate) 46%, var(--plate-2));
+    box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .8), inset -2px -3px 6px rgba(0, 0, 0, .12)
+}
+
+.usermenu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(260px, 80vw);
+    padding: 14px 0;
+    border-radius: var(--r-sm);
+    background: linear-gradient(160deg, #ffffff, var(--plate) 46%, var(--plate-2));
+    box-shadow: var(--clay);
+    border: 1px solid rgba(0, 0, 0, .08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s .22s;
+    z-index: 90
+}
+
+.usermenu[hidden] {
+    display: none
+}
+
+.user-wrap.open .usermenu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity .22s var(--ease), transform .22s var(--ease), visibility 0s
+}
+
+.menu-label {
+    padding: 12px 18px;
+    border-bottom: 1px solid rgba(0, 0, 0, .08)
+}
+
+.menu-name {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0
+}
+
+.menu-email {
+    font-size: .78rem;
+    color: var(--ink-2);
+    margin: 2px 0 0
+}
+
+.usermenu [role="menuitem"] {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    padding: 10px 18px;
+    font-size: .93rem;
+    font-weight: 500;
+    transition: background .2s, color .2s
+}
+
+.usermenu [role="menuitem"]:hover,
+.usermenu [role="menuitem"]:focus {
+    background: var(--sunk);
+    color: var(--ink)
+}
+
+.usermenu [role="separator"] {
+    border: 0;
+    height: 1px;
+    background: rgba(0, 0, 0, .08);
+    margin: 6px 0
+}
+
+/* close user menu when clicking a menu item or outside */
+.usermenu [role="menuitem"]:focus-visible {
+    outline: 3px solid var(--jade-ink);
+    outline-offset: -2px
+}
+
+/* ---------- bottom navigation ---------- */
+.bottomnav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(160deg, rgba(250, 250, 250, .92), rgba(245, 245, 245, .9) 46%, rgba(224, 224, 224, .88));
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(0, 0, 0, .06);
+    box-shadow: 0 -14px 24px -12px rgba(0, 0, 0, .18)
+}
+
+.tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 7px 6px 4px;
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: .72rem;
+    font-weight: 600;
+    border-radius: 14px;
+    position: relative;
+    transition: color .2s var(--ease), background .2s var(--ease)
+}
+
+.tab-icon {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    margin-bottom: 3px
+}
+
+.tab-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.tab-label {
+    white-space: nowrap;
+    opacity: .85
+}
+
+.tab-active {
+    color: var(--ink);
+    background: rgba(255, 255, 255, .7)
+}
+
+.tab-active .tab-icon svg {
+    stroke: var(--ink)
+}
+
+.tab-badge {
+    position: absolute;
+    top: 6px;
+    right: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--coral);
+    color: #ffffff;
+    font-size: .68rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, .35)
+}
+
+.bottomnav a:focus-visible {
+    outline: 3px solid var(--jade-ink);
+    outline-offset: 2px;
+    z-index: 1
+}
+
+@media (min-width: 721px) {
+    .bottomnav {
+        display: none
+    }
+}
+
+/* ---------- marquee ---------- */
+.comp-card {
+    border-radius: var(--r);
+    padding: 30px;
+    background: linear-gradient(160deg, #ffffff, var(--plate) 46%, var(--plate-2));
+    box-shadow: var(--clay);
+    text-align: left
+}
+
+.comp-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 14px;
+    color: var(--ink)
+}
+
+.comp-note {
+    font-size: .82rem;
+    color: var(--ink-2);
+    margin-top: 10px
+}
+
+.comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 34px
+}
+
+.marquee-wrap {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    border-radius: 16px;
+    background: var(--sunk);
+    box-shadow: var(--well);
+    mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 92%, transparent 100%);
+    padding: 0 20px
+}
+
+.marquee {
+    position: relative;
+    overflow: hidden
+}
+
+.marquee-content {
+    display: flex;
+    gap: 34px;
+    animation: marqueeMove 20s linear infinite
+}
+
+.marquee-item {
+    flex: 0 0 auto;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    padding: 14px 0
+}
+
+.marquee-wrap:hover .marquee-content {
+    animation-play-state: paused
+}
+
+@keyframes marqueeMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-content {
+        animation: none;
+        transform: none
+    }
+    .marquee-wrap:hover .marquee-content {
+        animation-play-state: running
+    }
+}
+
+/* ---------- progress indicators ---------- */
+.spinner-wrap {
+    width: 44px;
+    height: 44px;
+    position: relative;
+    display: grid;
+    place-items: center
+}
+
+.spinner {
+    width: 100%;
+    height: 100%;
+    border: 4px solid rgba(0, 0, 0, .12);
+    border-top-color: var(--ink);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none
+    }
+}
+
+.ring-wrap {
+    width: 72px;
+    height: 72px;
+    position: relative;
+    display: grid;
+    place-items: center
+}
+
+.ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg)
+}
+
+.ring-track {
+    fill: none;
+    stroke: rgba(0, 0, 0, .12);
+    stroke-width: 7;
+    stroke-linecap: round
+}
+
+.ring-progress {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 7;
+    stroke-linecap: round;
+    transition: stroke-dashoffset .6s var(--ease)
+}
+
+.ring-text {
+    position: absolute;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    font-size: .85rem;
+    color: var(--ink)
+}
+
+.progressbar {
+    width: 100%;
+    height: 10px;
+    border-radius: 99px;
+    border: 0;
+    background: var(--sunk);
+    box-shadow: var(--well);
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none
+}
+
+.progressbar::-webkit-progress-bar {
+    background: var(--sunk);
+    border-radius: 99px;
+    box-shadow: var(--well)
+}
+
+.progressbar::-webkit-progress-value {
+    background: linear-gradient(90deg, #808080, var(--jade));
+    border-radius: 99px;
+    box-shadow: inset 0 -3px 5px rgba(0, 0, 0, .3), inset 0 2px 3px rgba(255, 255, 255, .6)
+}
+
+.progressbar::-moz-progress-bar {
+    background: linear-gradient(90deg, #808080, var(--jade));
+    border-radius: 99px
+}
