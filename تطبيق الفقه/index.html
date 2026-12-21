@@ -2,7 +2,15 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
+    <script>
+      // Keep asset URLs relative to this folder even when the app is opened
+      // from a subdirectory (the landing page links here from the repo root).
+      document.write('<base href="' + new URL('.', location.href).href + '">');
+      if (/\/index\.html$/.test(location.pathname)) {
+        history.replaceState(null, '', new URL('.', location.href).href);
+      }
+    </script>
+    <link rel="icon" href="favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!--
       Two values, chosen by the OS from the saved theme: the light theme paints
@@ -16,8 +24,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="تطبيق الفقه" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
     <title>تطبيق الفقه</title>
     <script>
       // Apply the saved theme before the first paint.
@@ -41,9 +49,9 @@
         }
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-13416644.js"></script>
-    <link rel="stylesheet" href="/assets/index-5d141532.css">
-  <link rel="manifest" href="/manifest.webmanifest"></head>
+    <script type="module" crossorigin src="assets/index-13416644.js"></script>
+    <link rel="stylesheet" href="assets/index-5d141532.css">
+  <link rel="manifest" href="manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
     
